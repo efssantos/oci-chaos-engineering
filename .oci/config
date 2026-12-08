@@ -1,0 +1,6 @@
+[DEFAULT]
+user=ocid1.user.oc1..aaaaaaaasc2ozilys6zxpxhmrcoevvcbo6rksn65bunwpxv7x2strazroita
+fingerprint=MD5(.oci\public.der)= fb:43:b0:a2:b8:61:9d:b1:33:c2:3f:96:18:67:2d:bd
+tenancy=ocid1.tenancy.oc1..aaaaaaaa2fww7aolecnrarjhmkvvqzncjpb635wpkocyaiyxehs6zuj35c5a
+region=sa-saopaulo-1
+key_file=/home/app/.oci/ef02830@gmail.com-2026-12-08T16_18_39.784Z.pem
