@@ -26,6 +26,8 @@ services:
       - .env
     environment:
       DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://chaoslab:change-this-local-password@db:5432/chaoslab}
+    volumes:
+      - ./.oci:/home/app/.oci:ro
     ports:
       - "${BACKEND_PORT:-8000}:8000"
     depends_on:
