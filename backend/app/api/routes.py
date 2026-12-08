@@ -1,5 +1,5 @@
 from fastapi import APIRouter, HTTPException
-from oci.exceptions import ConfigFileNotFound, ConfigFileError, ServiceError
+from oci.exceptions import ClientError, ServiceError
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
@@ -41,7 +41,7 @@ def oci_status() -> dict[str, str]:
             "compartment_id": settings.oci_compartment_id,
             "access": "read-only discovery",
         }
-    except (ConfigFileNotFound, ConfigFileError, KeyError, ValueError):
+    except (ClientError, KeyError, ValueError):
         raise HTTPException(status_code=503, detail="OCI credentials or configuration are invalid")
     except ServiceError as exc:
         raise HTTPException(status_code=502, detail=f"OCI request failed (HTTP {exc.status})")
@@ -66,7 +66,7 @@ def list_oci_instances() -> list[dict[str, str | None]]:
             }
             for instance in response.data
         ]
-    except (ConfigFileNotFound, ConfigFileError, KeyError, ValueError):
+    except (ClientError, KeyError, ValueError):
         raise HTTPException(status_code=503, detail="OCI credentials or configuration are invalid")
     except ServiceError as exc:
         raise HTTPException(status_code=502, detail=f"OCI request failed (HTTP {exc.status})")
